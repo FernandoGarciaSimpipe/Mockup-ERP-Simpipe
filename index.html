@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERP SIMPIPE — Mockup</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f4;
+    --bg-tertiary: #f0efeb;
+    --text-primary: #1a1a18;
+    --text-secondary: #5f5e5a;
+    --text-tertiary: #888780;
+    --border: rgba(26,26,24,0.12);
+    --border-md: rgba(26,26,24,0.25);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  body { font-family: var(--font); font-size: 14px; color: var(--text-primary); background: var(--bg-tertiary); }
+
+  .layout { display: flex; height: 100vh; overflow: hidden; }
+
+  .sidebar { width: 220px; flex-shrink: 0; background: var(--bg-primary); border-right: 0.5px solid var(--border); display: flex; flex-direction: column; }
+  .sidebar-logo { padding: 20px 16px 16px; border-bottom: 0.5px solid var(--border); }
+  .sidebar-logo .brand { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
+  .sidebar-logo .sub { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+  .nav-section { padding: 14px 16px 4px; font-size: 10px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.08em; text-transform: uppercase; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: var(--radius-md); margin: 1px 8px; cursor: pointer; font-size: 13px; color: var(--text-secondary); transition: background 0.15s; }
+  .nav-item:hover { background: var(--bg-secondary); }
+  .nav-item.active { background: var(--bg-secondary); color: var(--text-primary); font-weight: 500; }
+  .nav-item i { font-size: 16px; flex-shrink: 0; }
+  .sidebar-spacer { flex: 1; }
+  .sidebar-bottom { padding: 12px 8px; border-top: 0.5px solid var(--border); }
+
+  .main { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+
+  .topbar { padding: 16px 24px; border-bottom: 0.5px solid var(--border); background: var(--bg-primary); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .topbar h1 { font-size: 16px; font-weight: 500; }
+  .topbar .actions { display: flex; gap: 8px; }
+  .info-row { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .info-row i { font-size: 14px; }
+
+  .content { padding: 24px; flex: 1; }
+
+  .tab-bar { display: flex; gap: 2px; border-bottom: 0.5px solid var(--border); margin-bottom: 20px; }
+  .tab { padding: 8px 16px; font-size: 13px; color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -0.5px; }
+  .tab:hover { color: var(--text-primary); }
+  .tab.active { color: var(--text-primary); font-weight: 500; border-bottom-color: var(--text-primary); }
+
+  .card { background: var(--bg-primary); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; }
+  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .card-title { font-size: 14px; font-weight: 500; }
+  .card-subtitle { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+  .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px 20px; }
+  .form-full { grid-column: 1 / -1; }
+
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+  .field input, .field select, .field textarea {
+    font-size: 13px; padding: 7px 10px;
+    border: 0.5px solid var(--border-md); border-radius: var(--radius-md);
+    background: var(--bg-primary); color: var(--text-primary); width: 100%;
+    font-family: var(--font);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: #888; box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+  }
+  .field input:disabled { opacity: 0.5; background: var(--bg-secondary); }
+  .field textarea { resize: vertical; min-height: 72px; }
+  .required { color: #E24B4A; }
+
+  .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+  .badge-success { background: #EAF3DE; color: #3B6D11; }
+  .badge-danger { background: #FCEBEB; color: #A32D2D; }
+  .badge-info { background: #E6F1FB; color: #185FA5; }
+  .badge-warn { background: #FAEEDA; color: #854F0B; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 8px 12px; font-size: 11px; font-weight: 600; color: var(--text-secondary); border-bottom: 0.5px solid var(--border); text-transform: uppercase; letter-spacing: 0.05em; }
+  td { padding: 10px 12px; border-bottom: 0.5px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg-secondary); }
+
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: #E6F1FB; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #185FA5; flex-shrink: 0; }
+  .avatar-b { background: #FAEEDA; color: #854F0B; }
+  .avatar-c { background: #FBEAF0; color: #993556; }
+
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--radius-md); font-size: 13px; cursor: pointer; border: 0.5px solid var(--border-md); background: var(--bg-primary); color: var(--text-primary); font-family: var(--font); transition: background 0.15s; }
+  .btn:hover { background: var(--bg-secondary); }
+  .btn-primary { background: var(--text-primary); color: #fff; border-color: var(--text-primary); }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn i { font-size: 15px; }
+  .btn-sm { padding: 4px 10px; font-size: 12px; }
+
+  .section-divider { font-size: 11px; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin: 20px 0 12px; padding-bottom: 6px; border-bottom: 0.5px solid var(--border); }
+
+  .perfil-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .perfil-card { border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px; cursor: pointer; transition: border-color 0.15s; }
+  .perfil-card:hover { border-color: var(--border-md); }
+  .perfil-card.selected { border: 2px solid var(--text-primary); }
+  .perfil-card .pc-name { font-size: 13px; font-weight: 500; margin: 8px 0 4px; }
+  .perfil-card .pc-level { font-size: 11px; color: var(--text-secondary); }
+  .perfil-card i { font-size: 22px; color: var(--text-secondary); }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .vencido { color: #E24B4A; font-weight: 500; }
+
+  .perm-check { font-size: 16px; }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="brand">SIMPIPE ERP</div>
+      <div class="sub">Sistema de Gestão</div>
+    </div>
+
+    <div class="nav-section">Cadastros</div>
+    <div class="nav-item active" onclick="navigate('colaboradores')">
+      <i class="ti ti-users"></i> Colaboradores
+    </div>
+    <div class="nav-item" onclick="navigate('cargos')">
+      <i class="ti ti-briefcase"></i> Cargos e Setores
+    </div>
+
+    <div class="nav-section">Acesso</div>
+    <div class="nav-item" onclick="navigate('usuarios')">
+      <i class="ti ti-lock"></i> Usuários do sistema
+    </div>
+    <div class="nav-item" onclick="navigate('perfis')">
+      <i class="ti ti-shield"></i> Perfis de acesso
+    </div>
+
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-bottom">
+      <div class="nav-item">
+        <i class="ti ti-settings"></i> Configurações
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+
+    <!-- COLABORADORES -->
+    <div id="page-colaboradores" class="page active">
+      <div class="topbar">
+        <div>
+          <h1>Colaboradores</h1>
+          <div class="info-row"><i class="ti ti-users"></i> 3 colaboradores ativos</div>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="navigate('novo-colaborador')"><i class="ti ti-plus"></i> Novo colaborador</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="card">
+          <div class="tab-bar">
+            <div class="tab active">Todos</div>
+            <div class="tab">Ativos</div>
+            <div class="tab">Inativos</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Colaborador</th>
+                  <th>Matrícula</th>
+                  <th>Cargo</th>
+                  <th>Setor</th>
+                  <th>Vínculo</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:10px">
+                      <div class="avatar">FA</div>
+                      <div>
+                        <div style="font-weight:500">Fernando Araujo</div>
+                        <div style="font-size:11px;color:var(--text-secondary)">f.araujo@simpipe.com.br</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-secondary)">0001</td>
+                  <td>Engenheiro Sênior</td>
+                  <td>Engenharia</td>
+                  <td><span class="badge badge-info">CLT</span></td>
+                  <td><span class="badge badge-success">Ativo</span></td>
+                  <td><button class="btn btn-sm" onclick="navigate('novo-colaborador')"><i class="ti ti-edit"></i></button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:10px">
+                      <div class="avatar avatar-b">MS</div>
+                      <div>
+                        <div style="font-weight:500">Marina Silva</div>
+                        <div style="font-size:11px;color:var(--text-secondary)">m.silva@simpipe.com.br</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-secondary)">0002</td>
+                  <td>Analista Financeiro</td>
+                  <td>Financeiro</td>
+                  <td><span class="badge badge-info">CLT</span></td>
+                  <td><span class="badge badge-success">Ativo</span></td>
+                  <td><button class="btn btn-sm"><i class="ti ti-edit"></i></button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:10px">
+                      <div class="avatar avatar-c">RC</div>
+                      <div>
+                        <div style="font-weight:500">Rafael Costa</div>
+                        <div style="font-size:11px;color:var(--text-secondary)">r.costa@simpipe.com.br</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-secondary)">0003</td>
+                  <td>Consultor</td>
+                  <td>Comercial</td>
+                  <td><span class="badge badge-warn">PJ</span></td>
+                  <td><span class="badge badge-success">Ativo</span></td>
+                  <td><button class="btn btn-sm"><i class="ti ti-edit"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOVO COLABORADOR -->
+    <div id="page-novo-colaborador" class="page">
+      <div class="topbar">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px">
+            <button class="btn btn-sm" onclick="navigate('colaboradores')"><i class="ti ti-arrow-left"></i></button>
+            <h1>Novo colaborador</h1>
+          </div>
+          <div class="info-row">Preencha os dados cadastrais</div>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="navigate('colaboradores')">Cancelar</button>
+          <button class="btn btn-primary">Salvar colaborador</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="card">
+          <div class="section-divider">Dados pessoais</div>
+          <div class="form-grid">
+            <div class="field form-full">
+              <label>Nome completo <span class="required">*</span></label>
+              <input type="text" placeholder="Nome completo do colaborador">
+            </div>
+            <div class="field">
+              <label>E-mail corporativo <span class="required">*</span></label>
+              <input type="email" placeholder="nome@simpipe.com.br">
+            </div>
+            <div class="field">
+              <label>Telefone</label>
+              <input type="text" placeholder="(00) 00000-0000">
+            </div>
+            <div class="field">
+              <label>Data de nascimento</label>
+              <input type="date">
+            </div>
+            <div class="field">
+              <label>CPF</label>
+              <input type="text" placeholder="000.000.000-00">
+            </div>
+          </div>
+
+          <div class="section-divider">Vínculo e cargo</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Matrícula <span class="required">*</span></label>
+              <input type="text" placeholder="Gerado automaticamente" disabled>
+            </div>
+            <div class="field">
+              <label>Tipo de vínculo <span class="required">*</span></label>
+              <select>
+                <option value="">Selecione...</option>
+                <option>CLT</option>
+                <option>RPA</option>
+                <option>PJ</option>
+                <option>Estagiário</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Cargo <span class="required">*</span></label>
+              <select>
+                <option value="">Selecione...</option>
+                <option>Engenheiro Sênior</option>
+                <option>Analista Financeiro</option>
+                <option>Consultor</option>
+                <option>Gerente de Projetos</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Setor <span class="required">*</span></label>
+              <select>
+                <option value="">Selecione...</option>
+                <option>Engenharia</option>
+                <option>Financeiro</option>
+                <option>Comercial</option>
+                <option>RH</option>
+                <option>Diretoria</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Data de admissão <span class="required">*</span></label>
+              <input type="date">
+            </div>
+            <div class="field">
+              <label>Status <span class="required">*</span></label>
+              <select>
+                <option>Ativo</option>
+                <option>Inativo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="section-divider">Endereço</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>CEP</label>
+              <input type="text" placeholder="00000-000">
+            </div>
+            <div class="field">
+              <label>Cidade / UF</label>
+              <input type="text" placeholder="Cidade, UF">
+            </div>
+            <div class="field form-full">
+              <label>Endereço completo</label>
+              <input type="text" placeholder="Rua, número, complemento">
+            </div>
+          </div>
+
+          <div class="section-divider">Contato de emergência</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Nome</label>
+              <input type="text" placeholder="Nome do contato">
+            </div>
+            <div class="field">
+              <label>Telefone</label>
+              <input type="text" placeholder="(00) 00000-0000">
+            </div>
+            <div class="field">
+              <label>Relação</label>
+              <input type="text" placeholder="Ex: cônjuge, pai/mãe">
+            </div>
+          </div>
+
+          <div class="section-divider">Observações</div>
+          <div class="field">
+            <textarea placeholder="Observações adicionais sobre o colaborador..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARGOS E SETORES -->
+    <div id="page-cargos" class="page">
+      <div class="topbar">
+        <h1>Cargos e Setores</h1>
+        <div class="actions">
+          <button class="btn"><i class="ti ti-plus"></i> Novo cargo</button>
+          <button class="btn"><i class="ti ti-plus"></i> Novo setor</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Cargos</div>
+                <div class="card-subtitle">4 cargos cadastrados</div>
+              </div>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Cargo</th><th>CBO</th><th>Setor</th><th>Faixa salarial</th></tr>
+              </thead>
+              <tbody>
+                <tr><td style="font-weight:500">Engenheiro Sênior</td><td style="color:var(--text-secondary);font-size:12px">214205</td><td>Engenharia</td><td style="font-size:12px;color:var(--text-secondary)">R$ 8k – 15k</td></tr>
+                <tr><td style="font-weight:500">Analista Financeiro</td><td style="color:var(--text-secondary);font-size:12px">251205</td><td>Financeiro</td><td style="font-size:12px;color:var(--text-secondary)">R$ 5k – 9k</td></tr>
+                <tr><td style="font-weight:500">Consultor</td><td style="color:var(--text-secondary);font-size:12px">252215</td><td>Comercial</td><td style="font-size:12px;color:var(--text-secondary)">R$ 6k – 12k</td></tr>
+                <tr><td style="font-weight:500">Gerente de Projetos</td><td style="color:var(--text-secondary);font-size:12px">121010</td><td>Engenharia</td><td style="font-size:12px;color:var(--text-secondary)">R$ 12k – 20k</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Setores</div>
+                <div class="card-subtitle">5 setores ativos</div>
+              </div>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Código</th><th>Setor</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td style="color:var(--text-secondary);font-size:12px">ENG</td><td style="font-weight:500">Engenharia</td><td><span class="badge badge-success">Ativo</span></td></tr>
+                <tr><td style="color:var(--text-secondary);font-size:12px">FIN</td><td style="font-weight:500">Financeiro</td><td><span class="badge badge-success">Ativo</span></td></tr>
+                <tr><td style="color:var(--text-secondary);font-size:12px">COM</td><td style="font-weight:500">Comercial</td><td><span class="badge badge-success">Ativo</span></td></tr>
+                <tr><td style="color:var(--text-secondary);font-size:12px">RH</td><td style="font-weight:500">RH</td><td><span class="badge badge-success">Ativo</span></td></tr>
+                <tr><td style="color:var(--text-secondary);font-size:12px">DIR</td><td style="font-weight:500">Diretoria</td><td><span class="badge badge-success">Ativo</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USUÁRIOS DO SISTEMA -->
+    <div id="page-usuarios" class="page">
+      <div class="topbar">
+        <div>
+          <h1>Usuários do sistema</h1>
+          <div class="info-row"><i class="ti ti-lock"></i> 3 usuários · 1 com acesso vencido</div>
+        </div>
+        <div class="actions">
+          <button class="btn"><i class="ti ti-plus"></i> Novo usuário</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Colaborador</th>
+                  <th>E-mail Microsoft</th>
+                  <th>Perfil de acesso</th>
+                  <th>Validade</th>
+                  <th>Última revisão</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div class="avatar" style="width:26px;height:26px;font-size:10px">FA</div> Fernando Araujo</div></td>
+                  <td style="color:var(--text-secondary)">f.araujo@simpipe.com.br</td>
+                  <td><span class="badge badge-warn">Administrador</span></td>
+                  <td>31/12/2026</td>
+                  <td style="color:var(--text-secondary)">01/05/2026</td>
+                  <td><span class="badge badge-success">Ativo</span></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-b" style="width:26px;height:26px;font-size:10px">MS</div> Marina Silva</div></td>
+                  <td style="color:var(--text-secondary)">m.silva@simpipe.com.br</td>
+                  <td><span class="badge badge-info">Financeiro</span></td>
+                  <td>31/12/2026</td>
+                  <td style="color:var(--text-secondary)">01/05/2026</td>
+                  <td><span class="badge badge-success">Ativo</span></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-c" style="width:26px;height:26px;font-size:10px">RC</div> Rafael Costa</div></td>
+                  <td style="color:var(--text-secondary)">r.costa@simpipe.com.br</td>
+                  <td><span class="badge badge-info">Comercial</span></td>
+                  <td class="vencido">30/04/2026 ⚠</td>
+                  <td style="color:var(--text-secondary)">01/03/2026</td>
+                  <td><span class="badge badge-danger">Vencido</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERFIS DE ACESSO -->
+    <div id="page-perfis" class="page">
+      <div class="topbar">
+        <h1>Perfis de acesso</h1>
+      </div>
+      <div class="content">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Perfis cadastrados</div>
+              <div class="card-subtitle">Cada colaborador recebe um perfil ao ser habilitado no sistema</div>
+            </div>
+          </div>
+          <div class="perfil-grid">
+            <div class="perfil-card selected">
+              <i class="ti ti-shield-lock"></i>
+              <div class="pc-name">Administrador</div>
+              <div class="pc-level">Nível 1 — acesso total</div>
+            </div>
+            <div class="perfil-card">
+              <i class="ti ti-building"></i>
+              <div class="pc-name">Diretoria</div>
+              <div class="pc-level">Nível 2 — leitura geral</div>
+            </div>
+            <div class="perfil-card">
+              <i class="ti ti-report-money"></i>
+              <div class="pc-name">Financeiro</div>
+              <div class="pc-level">Nível 3 — módulo financeiro</div>
+            </div>
+            <div class="perfil-card">
+              <i class="ti ti-users"></i>
+              <div class="pc-name">RH</div>
+              <div class="pc-level">Nível 3 — módulo RH</div>
+            </div>
+            <div class="perfil-card">
+              <i class="ti ti-tool"></i>
+              <div class="pc-name">Engenharia</div>
+              <div class="pc-level">Nível 3 — módulo projetos</div>
+            </div>
+            <div class="perfil-card">
+              <i class="ti ti-briefcase"></i>
+              <div class="pc-name">Comercial</div>
+              <div class="pc-level">Nível 3 — módulo comercial</div>
+            </div>
+            <div class="perfil-card">
+              <i class="ti ti-eye"></i>
+              <div class="pc-name">Consulta</div>
+              <div class="pc-level">Nível 4 — somente leitura</div>
+            </div>
+          </div>
+
+          <div class="section-divider" style="margin-top:24px">Matriz de permissões por módulo</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Módulo</th>
+                  <th>Administrador</th>
+                  <th>Diretoria</th>
+                  <th>Financeiro</th>
+                  <th>RH</th>
+                  <th>Engenharia</th>
+                  <th>Comercial</th>
+                  <th>Consulta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:500">Colaboradores</td>
+                  <td><span class="badge badge-success">Editar</span></td>
+                  <td><span class="badge badge-info">Ver</span></td>
+                  <td><span class="badge badge-info">Ver</span></td>
+                  <td><span class="badge badge-success">Editar</span></td>
+                  <td><span class="badge badge-info">Ver</span></td>
+                  <td><span class="badge badge-info">Ver</span></td>
+                  <td><span class="badge badge-info">Ver</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:500">Dados sensíveis</td>
+                  <td><span class="badge badge-success">Editar</span></td>
+                  <td><span class="badge badge-success">Editar</span></td>
+                  <td><span class="badge badge-danger">Sem acesso</span></td>
+                  <td><span class="badge badge-success">Editar</span></td>
+                  <td><span class="badge badge-danger">Sem acesso</span></td>
+                  <td><span class="badge badge-danger">Sem acesso</span></td>
+                  <td><span class="badge badge-danger">Sem acesso</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:500">Financeiro</td>
+                  <td><span class="badge badge-success">Editar</span></td>
+                  <td><span class="badge badge-info">Ver</span></td>
+                  <td><span class="badge badge-success">Editar</span></td>
+                  <td><span class="badge badge-danger">Sem acesso</span></td>
+                  <td><span class="badge badge-danger">Sem acesso</span></td>
+                  <td><span class="badge badge-danger">Sem acesso</span></td>
+                  <td><span class="badge badge-info">Ver</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:500">Projetos / OS</td>
+                  <td><span class="badge badge-success">Editar</span></td>
+                  <td><span class="badge badge-info">Ver</span></td>
+                  <td><span class="badge badge-info">Ver</span></td>
+                  <td><span class="badge badge-danger">Sem acesso</span></td>
+                  <td><span class="badge badge-success">Editar</span></td>
+                  <td><span class="badge badge-info">Ver</span></td>
+                  <td><span class="badge badge-info">Ver</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:500">Acessos / Perfis</td>
+                  <td><span class="badge badge-success">Editar</span></td>
+                  <td><span class="badge badge-danger">Sem acesso</span></td>
+                  <td><span class="badge badge-danger">Sem acesso</span></td>
+                  <td><span class="badge badge-danger">Sem acesso</span></td>
+                  <td><span class="badge badge-danger">Sem acesso</span></td>
+                  <td><span class="badge badge-danger">Sem acesso</span></td>
+                  <td><span class="badge badge-danger">Sem acesso</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function navigate(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const target = document.getElementById('page-' + page);
+    if (target) target.classList.add('active');
+    const navMap = {
+      'colaboradores': 0, 'novo-colaborador': 0,
+      'cargos': 1, 'usuarios': 2, 'perfis': 3
+    };
+    const navItems = document.querySelectorAll('.nav-item');
+    if (navMap[page] !== undefined && navItems[navMap[page]]) {
+      navItems[navMap[page]].classList.add('active');
+    }
+  }
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      this.closest('.tab-bar').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.perfil-card').forEach(card => {
+    card.addEventListener('click', function() {
+      document.querySelectorAll('.perfil-card').forEach(c => c.classList.remove('selected'));
+      this.classList.add('selected');
+    });
+  });
+</script>
+</body>
+</html>
